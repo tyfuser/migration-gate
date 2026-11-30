@@ -1,0 +1,8 @@
+.film-page {background:#111f28;color:#ecf3ef}
+.film-shell {max-width:1140px;padding-block:22px 30px}
+.film-sub {color:#b5cbd0;margin:5px 0 12px}
+.film-shell video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#081925;border:1px solid #45636b}
+.film-links {display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 10px}
+.film-links .tool {border-color:#47636c}
+.transcript {color:#bfd2d4;border-top:1px solid #49616a;padding-top:10px}
+.transcript p {max-width:70ch;margin:5px 0}

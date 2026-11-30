@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replay a measured PostgreSQL migration and inspect the lock chain, write contracts and release checks.">
+<meta name="theme-color" content="#111e27"><link rel="icon" href="./media/mark.svg" type="image/svg+xml">
+<title>Migration Gate</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to release evidence</a>
+<header class="top"><div class="shell top-line">
+  <a class="brand" href="./"><img src="./media/mark.svg" width="30" height="30" alt="">Migration Gate</a>
+  <nav aria-label="Project links">
+    <a class="tool" href="./film.html" aria-label="Introduction film"><span data-icon="play"></span><span>Film</span></a>
+    <a class="tool source" href="https://github.com/tyfuser/migration-gate"><span data-icon="code"></span> GitHub</a>
+    <button id="open" type="button" class="tool inbound"><span data-icon="folder"></span> Open report</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </nav>
+</div></header>
+<main class="shell" id="main">
+  <header class="mast">
+    <div><p class="eyebrow"><span data-icon="db"></span><span id="source">Recorded PostgreSQL rehearsal</span></p><h1>Rename a live column.</h1></div>
+    <p class="schema" aria-label="Orders table field change"><span>orders.</span>total_cents <b>→</b> amount_cents</p>
+  </header>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <p id="loading" role="status">Opening the recorded rehearsal…</p>
+  <div id="review" hidden>
+    <section id="diagram" class="diagram" aria-label="Direct and staged rehearsal paths">
+      <div class="diagram-top"><strong>Migration paths</strong><span id="fixture"></span></div>
+      <div class="routing">
+        <svg class="connections" viewBox="0 0 1000 350" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wire fork" d="M5 178H87L195 89M87 178l108 89"/>
+          <path class="wire direct-wire" d="M193 89H929"/>
+          <path class="wire staged-wire" d="M193 267H976"/>
+          <path class="wire limit-wire" d="M936 75v28m8-28v28"/>
+          <path class="wire verify-wire" d="m966 257 10 10-10 10"/>
+        </svg>
+        <div class="origin"><span data-icon="db"></span><strong>Orders</strong><small id="seed"></small></div>
+        <div id="direct" class="route direct"></div>
+        <div id="staged" class="route staged"></div>
+      </div>
+      <div class="diagram-foot"><button class="lock-link" id="inspect-locks" type="button"><span data-icon="lock"></span>Inspect lock chain</button><span id="current-position"></span></div>
+    </section>
+
+    <section class="inspection" aria-labelledby="evidence-title">
+      <div class="inspection-nav">
+        <div class="nav-title"><span id="selected-path"></span><h2 id="evidence-title"></h2></div>
+        <div class="inspection-controls">
+          <button type="button" class="tool" id="previous" aria-label="Previous recorded step"><span data-icon="left"></span></button>
+          <button type="button" class="tool" id="next" aria-label="Next recorded step"><span data-icon="right"></span></button>
+          <button type="button" class="tool download" id="download"><span data-icon="download"></span> Report JSON</button>
+        </div>
+      </div>
+      <div class="body-evidence">
+        <div class="measure"><p id="measure"></p><p id="measure-caption"></p></div>
+        <div class="evidence-copy">
+          <p id="finding"></p>
+          <div id="table-wrap" class="table-wrap"><table id="records"></table></div>
+        </div>
+      </div>
+      <details class="raw"><summary>Raw PostgreSQL evidence</summary><pre id="raw"></pre></details>
+    </section>
+  </div>
+  <footer class="footer"><a href="https://github.com/tyfuser/migration-gate/blob/main/docs/method.md">Method and database commands</a><span id="capture-date"></span></footer>
+</main>
+<script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

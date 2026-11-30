@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000 line:92%
+Replay the same six writes
+across two PostgreSQL migration paths.
+
+00:00:05.000 --> 00:00:11.000 line:92%
+After the direct rename, three old-client
+writes fail with undefined column, 42703.
+
+00:00:11.000 --> 00:00:14.000 line:92%
+A write holds the table lock.
+The waiting ALTER blocks the new read.
+
+00:00:14.000 --> 00:00:17.000 line:92%
+ALTER times out with 55P03.
+The read finishes during the open write.
+
+00:00:17.000 --> 00:00:21.000 line:92%
+The rehearsal stops the process
+after 1,000 rows are committed.
+
+00:00:21.000 --> 00:00:25.000 line:92%
+The next worker resumes the pending rows.
+The first commit remains visible.
+
+00:00:25.000 --> 00:00:31.000 line:92%
+An empty batch still leaves a locked row.
+The release gate stays on hold.
+
+00:00:31.000 --> 00:00:39.000 line:92%
+Recover the row. Check 8,003 rows,
+zero unequal, before allowing read cutover.
+
+00:00:39.000 --> 00:00:46.000 line:92%
+Download the same report to inspect
+each recorded event and result.

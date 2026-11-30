@@ -1,0 +1,451 @@
+{
+  "schema": "migration-gate/1",
+  "capturedAt": "2026-11-30T14:27:53.369Z",
+  "database": {
+    "version": "17.7 (Homebrew)",
+    "versionNum": 170007
+  },
+  "fixture": {
+    "rows": 8000,
+    "scheduledHoldMs": 420,
+    "stagedTimeoutMs": 200,
+    "writes": [
+      {
+        "writer": "legacy",
+        "id": 7,
+        "cents": 138
+      },
+      {
+        "writer": "next",
+        "id": 8001,
+        "cents": 2190
+      },
+      {
+        "writer": "legacy",
+        "id": 8002,
+        "cents": 1780
+      },
+      {
+        "writer": "next",
+        "id": 8,
+        "cents": 2201
+      },
+      {
+        "writer": "legacy",
+        "id": 8,
+        "cents": 2300
+      },
+      {
+        "writer": "next",
+        "id": 8003,
+        "cents": 1450
+      }
+    ],
+    "runner": "d5d99a24ec28901ca891890efa41e5c6a079a21105c178643e3d9c424ce154b0",
+    "worker": "6bce227fe3b8c7476ab6bf2744f98872a7c055eeea96b94cb1838598548750ca"
+  },
+  "paths": {
+    "direct": [
+      {
+        "id": "seed",
+        "at": 12.249,
+        "rows": 8000,
+        "digest": "25a7ae5a23c44b2ddee35ab46649979c"
+      },
+      {
+        "id": "holder",
+        "at": 21.889,
+        "pid": 41693,
+        "mode": "RowExclusiveLock"
+      },
+      {
+        "id": "ddl-wait",
+        "at": 23.14,
+        "pid": 41694,
+        "mode": "AccessExclusiveLock",
+        "granted": false,
+        "blockers": [
+          41693
+        ],
+        "wait_event_type": "Lock"
+      },
+      {
+        "id": "reader-wait",
+        "at": 23.544,
+        "pid": 41695,
+        "mode": "AccessShareLock",
+        "granted": false,
+        "blockers": [
+          41694
+        ],
+        "wait_event_type": "Lock"
+      },
+      {
+        "id": "holder-released",
+        "at": 445.12
+      },
+      {
+        "id": "schema",
+        "at": 445.874,
+        "retry": false,
+        "sql": "ALTER TABLE orders RENAME COLUMN total_cents TO amount_cents"
+      },
+      {
+        "id": "reader-finished",
+        "at": 447.127,
+        "startedAt": 23.141,
+        "completedAt": 447.066,
+        "durationMs": 423.925,
+        "originalHolderOpen": false
+      },
+      {
+        "id": "write",
+        "at": 456.886,
+        "writer": "legacy",
+        "row": 7,
+        "cents": 138,
+        "ok": false,
+        "code": "42703"
+      },
+      {
+        "id": "write",
+        "at": 463.054,
+        "writer": "next",
+        "row": 8001,
+        "cents": 2190,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 468.112,
+        "writer": "legacy",
+        "row": 8002,
+        "cents": 1780,
+        "ok": false,
+        "code": "42703"
+      },
+      {
+        "id": "write",
+        "at": 472.477,
+        "writer": "next",
+        "row": 8,
+        "cents": 2201,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 476.533,
+        "writer": "legacy",
+        "row": 8,
+        "cents": 2300,
+        "ok": false,
+        "code": "42703"
+      },
+      {
+        "id": "write",
+        "at": 480.814,
+        "writer": "next",
+        "row": 8003,
+        "cents": 1450,
+        "ok": true
+      },
+      {
+        "id": "gate",
+        "at": 481.829,
+        "result": "HOLD",
+        "successful": 3,
+        "attempts": 6,
+        "label": "Legacy write contract"
+      }
+    ],
+    "staged": [
+      {
+        "id": "seed",
+        "at": 18.989,
+        "rows": 8000,
+        "digest": "25a7ae5a23c44b2ddee35ab46649979c"
+      },
+      {
+        "id": "holder",
+        "at": 485.618,
+        "pid": 41703,
+        "mode": "RowExclusiveLock"
+      },
+      {
+        "id": "ddl-wait",
+        "at": 486.661,
+        "pid": 41704,
+        "mode": "AccessExclusiveLock",
+        "granted": false,
+        "blockers": [
+          41703
+        ],
+        "wait_event_type": "Lock"
+      },
+      {
+        "id": "reader-wait",
+        "at": 487.131,
+        "pid": 41705,
+        "mode": "AccessShareLock",
+        "granted": false,
+        "blockers": [
+          41704
+        ],
+        "wait_event_type": "Lock"
+      },
+      {
+        "id": "timeout",
+        "at": 687.864,
+        "code": "55P03",
+        "durationMs": 201.934
+      },
+      {
+        "id": "reader-finished",
+        "at": 690.415,
+        "startedAt": 486.662,
+        "completedAt": 688.689,
+        "durationMs": 202.027,
+        "originalHolderOpen": true
+      },
+      {
+        "id": "holder-released",
+        "at": 908.341
+      },
+      {
+        "id": "schema",
+        "at": 910.557,
+        "retry": true,
+        "sql": "ALTER TABLE orders ADD COLUMN amount_cents bigint"
+      },
+      {
+        "id": "storage",
+        "at": 914.236,
+        "same": true
+      },
+      {
+        "id": "compatibility",
+        "at": 918.918,
+        "writerKinds": [
+          "legacy",
+          "next"
+        ]
+      },
+      {
+        "id": "write",
+        "at": 926.231,
+        "writer": "legacy",
+        "row": 7,
+        "cents": 138,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 932.741,
+        "writer": "next",
+        "row": 8001,
+        "cents": 2190,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 937.813,
+        "writer": "legacy",
+        "row": 8002,
+        "cents": 1780,
+        "ok": true
+      },
+      {
+        "id": "batch",
+        "at": 1021.66,
+        "number": 1,
+        "attempted": 1000,
+        "committed": 0,
+        "rollback": true,
+        "worker": 41710,
+        "backend": 41711
+      },
+      {
+        "id": "restart",
+        "at": 1078.625,
+        "boundary": "rolled-back",
+        "remaining": 7999,
+        "previous": 41710,
+        "worker": 41712,
+        "backend": 41713
+      },
+      {
+        "id": "batch",
+        "at": 1086.843,
+        "number": 1,
+        "attempted": 1000,
+        "committed": 1000,
+        "rollback": false,
+        "worker": 41712,
+        "backend": 41713
+      },
+      {
+        "id": "restart",
+        "at": 1145.652,
+        "boundary": "committed",
+        "previous": 41712,
+        "worker": 41714,
+        "backend": 41715,
+        "steps": 1,
+        "committed": 1000
+      },
+      {
+        "id": "write",
+        "at": 1148.286,
+        "writer": "next",
+        "row": 8,
+        "cents": 2201,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 1150.914,
+        "writer": "legacy",
+        "row": 8,
+        "cents": 2300,
+        "ok": true
+      },
+      {
+        "id": "write",
+        "at": 1153.17,
+        "writer": "next",
+        "row": 8003,
+        "cents": 1450,
+        "ok": true
+      },
+      {
+        "id": "batch",
+        "at": 1160.829,
+        "number": 2,
+        "attempted": 1000,
+        "committed": 2000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1165.108,
+        "number": 3,
+        "attempted": 1000,
+        "committed": 3000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1168.824,
+        "number": 4,
+        "attempted": 1000,
+        "committed": 4000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1172.466,
+        "number": 5,
+        "attempted": 1000,
+        "committed": 5000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1176.023,
+        "number": 6,
+        "attempted": 1000,
+        "committed": 6000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1179.893,
+        "number": 7,
+        "attempted": 1000,
+        "committed": 7000,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1183.471,
+        "number": 8,
+        "attempted": 998,
+        "committed": 7998,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "batch",
+        "at": 1184.144,
+        "number": 9,
+        "attempted": 0,
+        "committed": 7998,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "skipped-row",
+        "at": 1184.535,
+        "row": 1
+      },
+      {
+        "id": "gate",
+        "at": 1186.748,
+        "total": 8003,
+        "pending": 1,
+        "mismatches": 0,
+        "digest": "5e8ed6102ff280f5cca1c5b7efd1a30c",
+        "enforced": false,
+        "result": "HOLD",
+        "label": "Skipped-row reconciliation"
+      },
+      {
+        "id": "batch",
+        "at": 1188.056,
+        "number": 10,
+        "attempted": 1,
+        "committed": 7999,
+        "rollback": false,
+        "worker": 41714,
+        "backend": 41715
+      },
+      {
+        "id": "mismatch-rejected",
+        "at": 1192.238,
+        "code": "23514"
+      },
+      {
+        "id": "gate",
+        "at": 1195.422,
+        "total": 8003,
+        "pending": 0,
+        "mismatches": 0,
+        "digest": "906276dcdc3355684256d6b30a0ffb79",
+        "enforced": true,
+        "result": "ALLOW",
+        "label": "Compatible read cutover"
+      },
+      {
+        "id": "rollback-read",
+        "at": 1195.59,
+        "idRead": 8003,
+        "total_cents": 1450,
+        "amount_cents": 1450
+      }
+    ]
+  }
+}

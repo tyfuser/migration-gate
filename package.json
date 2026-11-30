@@ -1,0 +1,23 @@
+{
+  "name": "migration-gate",
+  "version": "0.1.0",
+  "description": "Rehearse PostgreSQL schema changes and review measured lock and compatibility evidence.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "rehearse": "node scripts/rehearse.mjs",
+    "verify": "node scripts/verify.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test:browser": "node test/browser.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.0"
+  },
+  "private": true
+}
